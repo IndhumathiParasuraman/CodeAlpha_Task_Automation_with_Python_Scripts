@@ -1,0 +1,24 @@
+import re
+
+# Step 1: Create a sample text file (you can upload your own instead)
+with open("sample_text.txt", "w") as f:
+    f.write("Hello, you can reach me at support@example.com\n")
+    f.write("For queries, contact admin@test.org\n")
+    f.write("Random text without email\n")
+    f.write("Another one: user123@gmail.com\n")
+
+# Step 2: Read file content
+with open("sample_text.txt", "r") as f:
+    content = f.read()
+
+# Step 3: Use regex to extract all emails
+emails = re.findall(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}", content)
+
+# Step 4: Save extracted emails to a new file
+with open("extracted_emails.txt", "w") as f:
+    for email in emails:
+        f.write(email + "\n")
+
+# Step 5: Show result
+print("✅ Emails extracted successfully!")
+print("Extracted Emails:", emails)
